@@ -17,6 +17,7 @@
 		AAE1AD3557AACE7A91E16765 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 912270C52DD84191EF021391 /* Foundation.framework */; };
 		B8327F3BF6A11E87E262B5CA /* CommunityAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F3F298C8B225345859CFF0B /* CommunityAPI.swift */; };
 		5C1E0A7B9D3F4E62A8B7C402 /* AudioRecoveryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C1E0A7B9D3F4E62A8B7C401 /* AudioRecoveryTests.swift */; };
+		5C1E0A7B9D3F4E62A8B7C4F2 /* CaptureProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C1E0A7B9D3F4E62A8B7C4F1 /* CaptureProbe.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -52,6 +53,7 @@
 		ED62C605A594671D3F4B111E /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		5C1E0A7B9D3F4E62A8B7C401 /* AudioRecoveryTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AudioRecoveryTests.swift; sourceTree = "<group>"; };
 		5C1E0A7B9D3F4E62A8B7C403 /* LunaCommunityTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LunaCommunityTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		5C1E0A7B9D3F4E62A8B7C4F1 /* CaptureProbe.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CaptureProbe.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -146,6 +148,7 @@
 			isa = PBXGroup;
 			children = (
 				5C1E0A7B9D3F4E62A8B7C401 /* AudioRecoveryTests.swift */,
+				5C1E0A7B9D3F4E62A8B7C4F1 /* CaptureProbe.swift */,
 			);
 			name = LunaCommunityTests;
 			path = LunaCommunityTests;
@@ -291,6 +294,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				5C1E0A7B9D3F4E62A8B7C402 /* AudioRecoveryTests.swift in Sources */,
+				5C1E0A7B9D3F4E62A8B7C4F2 /* CaptureProbe.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

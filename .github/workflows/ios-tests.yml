@@ -1,0 +1,26 @@
+name: ios-tests
+on: [push]
+jobs:
+  tests:
+    runs-on: macos-26
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        audio: [new, main]
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - if: matrix.audio == 'main'
+        run: |
+          git fetch -q https://github.com/VUILabsAI/Luna-Translator.git main
+          git show FETCH_HEAD:ios/LunaCommunity/CommunityAudio.swift | sed 's/private let engine/let engine/' > ios/LunaCommunity/CommunityAudio.swift
+      - run: |
+          D=$(xcrun simctl list devices available | grep -m1 'iPhone 17 Pro (' | sed -E 's/.*\(([0-9A-F-]{36})\).*/\1/')
+          echo "D=$D" >> $GITHUB_ENV
+          xcrun simctl boot $D; xcrun simctl bootstatus $D -b | tail -1
+      - run: xcodebuild -project ios/LunaCommunity.xcodeproj -scheme LunaCommunity -destination "id=$D" -derivedDataPath dd -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO build-for-testing 2>&1 | grep -E "error:|warning:.*(Audio|concurr)|BUILD" 
+      - run: |
+          xcrun simctl install $D dd/Build/Products/Debug-iphonesimulator/LunaCommunity.app
+          xcrun simctl privacy $D grant microphone org.vuilabs.lunacommunity
+      - run: xcodebuild -project ios/LunaCommunity.xcodeproj -scheme LunaCommunity -destination "id=$D" -derivedDataPath dd -parallel-testing-enabled NO -only-testing:LunaCommunityTests CODE_SIGNING_ALLOWED=NO test-without-building 2>&1 | grep -E "error:|Test Case|Executed|capture:|TEST"
